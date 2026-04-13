@@ -1,0 +1,27 @@
+{
+  "process_name": "InvoiceOpsValidation",
+  "process_version": "2.8.0",
+  "environment": "prod-sim",
+  "robot": {
+    "name": "BOT-FIN-01",
+    "machine": "VM-FIN-AUTO-01"
+  },
+  "queue": {
+    "name": "invoice-validation-exceptions",
+    "priority": "Normal",
+    "max_retries": 2,
+    "retry_delay_ms": 150
+  },
+  "logging": {
+    "level": "INFO",
+    "persist_transaction_logs": true
+  },
+  "alerts": {
+    "raise_on_system_exception": true
+  },
+  "sla": {
+    "max_avg_processing_ms": 1500,
+    "max_exception_rate_pct": 10.0,
+    "max_retry_exhausted": 0
+  }
+}

@@ -1,0 +1,34 @@
+name: ci
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+
+jobs:
+  test-and-smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Run unit tests
+        run: python -m unittest discover -s tests
+
+      - name: Validate config schema
+        run: python -m scripts.validate_config
+
+      - name: Run smoke execution
+        run: python -m src.main --env dev
+
+      - name: Verify output artifacts
+        run: |
+          test -f data/output/run_summary.json
+          test -f data/output/exception_queue.json
+          test -f data/output/input_rejects.csv
+          test -f data/output/logs/transaction_log.csv
